@@ -27,16 +27,16 @@ export default function Navbar() {
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const [userAvatar, setUserAvatar] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
       if (!token || !user) {
-        console.log('No token or user, skipping fetch');
+        setIsLoading(false);
         return;
       }
       
       try {
-        // Fetch user profile for avatar
         const userResponse = await fetch(`${API_URL}/users/${user.id}`, {
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -45,22 +45,19 @@ export default function Navbar() {
         if (userResponse.ok) {
           const userData = await userResponse.json();
           setUserAvatar(userData.avatarUrl || null);
-        } else {
-          console.log('Failed to fetch user data:', userResponse.status);
         }
 
-        // Fetch notifications count
         const notifResponse = await fetch(`${API_URL}/notifications`, {
           headers: { 'Authorization': `Bearer ${token}` },
         });
         if (notifResponse.ok) {
           const data = await notifResponse.json();
           setUnreadCount(data.unreadCount || 0);
-        } else {
-          console.log('Failed to fetch notifications:', notifResponse.status);
         }
       } catch (error) {
         console.error('Error fetching data:', error);
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -76,10 +73,10 @@ export default function Navbar() {
   }, [user?.avatarUrl]);
 
   const navLinks = [
-    { href: '/', label: t('nav.home') || 'Home' },
-    { href: '/explore', label: t('nav.explore') || 'Explore' },
-    { href: '/qa', label: t('nav.qa') || 'Q&A' },
-    { href: '/events', label: t('nav.events') || 'Events' },
+    { href: '/', label: t('nav.home') },
+    { href: '/explore', label: t('nav.explore') },
+    { href: '/qa', label: t('nav.qa') },
+    { href: '/events', label: t('nav.events') },
   ];
 
   const avatarUrl = userAvatar || user?.avatarUrl || null;
@@ -93,6 +90,17 @@ export default function Navbar() {
 
   const currentLang = languages.find(l => l.code === language) || languages[0];
 
+  if (isLoading && user) {
+    return (
+      <header className="bg-surface/80 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-colors duration-300 border-b border-outline-variant/30">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex justify-between items-center">
+          <div className="font-headline-md text-lg sm:text-xl lg:text-2xl font-bold text-primary">Culture Bridge</div>
+          <div className="w-8 h-8 rounded-full bg-gray-200 animate-pulse"></div>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header className="bg-surface/80 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-colors duration-300 border-b border-outline-variant/30">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex justify-between items-center w-full">
@@ -100,7 +108,7 @@ export default function Navbar() {
           <Link href="/" className="flex flex-col items-start leading-tight group">
             <div className="flex items-center gap-2">
               <span className="font-headline-md text-lg sm:text-xl lg:text-2xl font-bold text-primary tracking-tight whitespace-nowrap">
-                {t('app.name') || 'Culture Bridge'}
+                {t('app.name')}
               </span>
             </div>
             <div className="flex items-center gap-1 text-xs sm:text-sm text-on-surface-variant/70 font-medium tracking-wider mt-0.5">
@@ -108,7 +116,7 @@ export default function Navbar() {
               <span className="w-1 h-1 rounded-full bg-primary/40"></span>
               <span>自分文化知</span>
               <span className="w-1 h-1 rounded-full bg-primary/40"></span>
-              <span>🌉</span>
+              <span></span>
             </div>
           </Link>
 
@@ -197,7 +205,7 @@ export default function Navbar() {
           </Link>
 
           <Link href="/create-post" className="hidden sm:block px-3 py-1.5 bg-primary text-on-primary rounded-full text-sm font-medium hover:opacity-90 transition">
-            {t('nav.newPost') || '+ New Post'}
+            {t('nav.newPost')}
           </Link>
 
           {user ? (
@@ -216,7 +224,7 @@ export default function Navbar() {
             </Link>
           ) : (
             <Link href="/login" className="hidden sm:block bg-primary text-on-primary px-3 sm:px-4 lg:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium hover:opacity-90 transition-all whitespace-nowrap">
-              {t('nav.login') || 'Sign In'}
+              {t('nav.login')}
             </Link>
           )}
 
@@ -268,15 +276,15 @@ export default function Navbar() {
                 onClick={() => setIsMenuOpen(false)}
                 className="block w-full px-3 py-2.5 rounded-lg bg-primary text-on-primary text-center font-semibold text-base"
               >
-                {t('nav.newPost') || '+ New Post'}
+                {t('nav.newPost')}
               </Link>
               {!user ? (
                 <>
                   <Link href="/login" onClick={() => setIsMenuOpen(false)} className="block w-full px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors text-base">
-                    {t('nav.login') || 'Sign In'}
+                    {t('nav.login')}
                   </Link>
                   <Link href="/register" onClick={() => setIsMenuOpen(false)} className="block w-full px-3 py-2.5 rounded-lg bg-primary text-on-primary text-center font-semibold text-base">
-                    {t('nav.register') || 'Sign Up'}
+                    {t('nav.register')}
                   </Link>
                 </>
               ) : (
@@ -287,7 +295,7 @@ export default function Navbar() {
                   }}
                   className="block w-full px-3 py-2.5 rounded-lg text-red-600 hover:bg-red-50 transition-colors text-base text-left"
                 >
-                  {t('nav.logout') || 'Logout'}
+                  {t('nav.logout')}
                 </button>
               )}
             </div>

@@ -13,25 +13,18 @@ export const authenticate = async (req: AuthRequest, res: Response, next: NextFu
   try {
     const authHeader = req.headers.authorization;
     
-    console.log('🔐 Auth header:', authHeader ? 'Present' : 'Missing');
-    
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      console.log('❌ No Bearer token found');
-      return res.status(401).json({ message: 'Authentication required - No token provided' });
+      return res.status(401).json({ message: 'Authentication required' });
     }
 
     const token = authHeader.split(' ')[1];
-    console.log('🔑 Token received:', token.substring(0, 20) + '...');
     
     if (!token) {
-      return res.status(401).json({ message: 'Authentication required - Invalid token format' });
+      return res.status(401).json({ message: 'Authentication required' });
     }
 
-    // Verify token
     const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret') as { userId: string };
-    console.log('✅ Token verified for user:', decoded.userId);
     
-    // Check if user exists - only select fields that exist
     const user = await prisma.user.findUnique({
       where: { id: decoded.userId },
       select: {
@@ -41,21 +34,20 @@ export const authenticate = async (req: AuthRequest, res: Response, next: NextFu
         name: true,
         avatarUrl: true,
         bio: true,
-        isVerified: true,
+        country: true,
+        isPremium: true,
+        isAdmin: true,
         createdAt: true,
         updatedAt: true,
       },
     });
 
     if (!user) {
-      console.log('❌ User not found:', decoded.userId);
       return res.status(401).json({ message: 'User not found' });
     }
 
-    // Attach user to request
     req.user = user;
     req.userId = user.id;
-    console.log('✅ User authenticated:', user.email);
     
     next();
   } catch (error) {
@@ -79,7 +71,6 @@ export const optionalAuth = async (req: AuthRequest, res: Response, next: NextFu
           where: { id: decoded.userId },
           select: {
             id: true,
-            email: true,
             username: true,
             name: true,
             avatarUrl: true,
@@ -91,7 +82,6 @@ export const optionalAuth = async (req: AuthRequest, res: Response, next: NextFu
         }
       } catch (error) {
         // Invalid token, but that's ok for optional auth
-        console.log('⚠️ Optional auth: Invalid token');
       }
     }
     next();
@@ -99,4 +89,16 @@ export const optionalAuth = async (req: AuthRequest, res: Response, next: NextFu
     console.error('❌ Optional auth error:', error);
     next();
   }
+};
+
+export const requirePremium = async (req: AuthRequest, res: Response, next: NextFunction) => {
+  if (!req.user) {
+    return res.status(401).json({ message: 'Authentication required' });
+  }
+  
+  if (!req.user.isPremium) {
+    return res.status(403).json({ message: 'Premium membership required' });
+  }
+  
+  next();
 };

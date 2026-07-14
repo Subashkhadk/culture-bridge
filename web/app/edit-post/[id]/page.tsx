@@ -188,7 +188,7 @@ export default function EditPostPage() {
               disabled={isSubmitting}
               className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition disabled:opacity-50 text-lg font-medium"
             >
-              {isSubmitting ? 'Saving...' : '💾 Save Changes'}
+              {isSubmitting ? 'Saving...' : 'Save Changes'}
             </button>
           </form>
         </div>

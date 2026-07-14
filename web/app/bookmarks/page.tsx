@@ -94,7 +94,7 @@ export default function BookmarksPage() {
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
       <div className="max-w-4xl mx-auto p-8">
         <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-800">🔖 My Bookmarks</h1>
+          <h1 className="text-3xl font-bold text-gray-800"> My Bookmarks</h1>
           <Link href="/dashboard" className="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition">
             ← Dashboard
           </Link>
@@ -106,11 +106,11 @@ export default function BookmarksPage() {
 
         {bookmarks.length === 0 ? (
           <div className="bg-white rounded-2xl shadow-xl p-12 text-center">
-            <div className="text-4xl mb-4">🔖</div>
+            <div className="text-4xl mb-4"></div>
             <h2 className="text-2xl font-semibold text-gray-700 mb-2">No bookmarks yet</h2>
             <p className="text-gray-500 mb-4">Start saving posts you love!</p>
             <Link href="/feed" className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
-              Browse Feed 📚
+              Browse Feed 
             </Link>
           </div>
         ) : (
@@ -142,8 +142,8 @@ export default function BookmarksPage() {
                       </span>
                     )}
                     {bookmark.post.country && <span>📍 {bookmark.post.country}</span>}
-                    <span>❤️ {bookmark.post._count.likes}</span>
-                    <span>💬 {bookmark.post._count.comments}</span>
+                    <span>{bookmark.post._count.likes}</span>
+                    <span>{bookmark.post._count.comments}</span>
                   </div>
                   
                   <div className="mt-3">

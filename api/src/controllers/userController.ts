@@ -20,10 +20,10 @@ export const getUserProfile = async (req: Request, res: Response) => {
         country: true,
         createdAt: true,
         isPremium: true,
+        isAdmin: true,
         _count: {
           select: {
             posts: true,
-            comments: true,
             likes: true,
             bookmarks: true,
             followers: true,
@@ -78,6 +78,7 @@ export const updateUserProfile = async (req: Request, res: Response) => {
         coverPhoto: true,
         country: true,
         isPremium: true,
+        isAdmin: true,
       },
     });
 
@@ -175,6 +176,7 @@ export const searchUsers = async (req: Request, res: Response) => {
         bio: true,
         country: true,
         isPremium: true,
+        isAdmin: true,
         _count: {
           select: {
             followers: true,

@@ -97,7 +97,7 @@ export default function CreatePostPage() {
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
       <div className="max-w-3xl mx-auto p-8">
         <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-800">📝 Create a Post</h1>
+          <h1 className="text-3xl font-bold text-gray-800"> Create a Post</h1>
           <Link href="/dashboard" className="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition">
             ← Dashboard
           </Link>
@@ -174,7 +174,7 @@ export default function CreatePostPage() {
                   onClick={() => fileInputRef.current?.click()}
                   className="px-4 py-2 bg-gray-100 border border-gray-300 rounded-lg hover:bg-gray-200 transition"
                 >
-                  📷 Upload Image
+                   Upload Image
                 </button>
                 <input
                   type="file"
@@ -196,7 +196,7 @@ export default function CreatePostPage() {
               disabled={isSubmitting}
               className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition disabled:opacity-50 text-lg font-medium"
             >
-              {isSubmitting ? 'Creating post...' : '📤 Publish Post'}
+              {isSubmitting ? 'Creating post...' : ' Publish Post'}
             </button>
           </form>
         </div>

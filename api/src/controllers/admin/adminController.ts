@@ -10,7 +10,6 @@ export const getDashboardStats = async (req: Request, res: Response) => {
     const [
       totalUsers,
       totalPosts,
-      totalComments,
       totalEvents,
       totalReports,
       pendingReports,
@@ -19,7 +18,6 @@ export const getDashboardStats = async (req: Request, res: Response) => {
     ] = await Promise.all([
       prisma.user.count(),
       prisma.post.count(),
-      prisma.comment.count(),
       prisma.event.count(),
       prisma.report.count(),
       prisma.report.count({ where: { status: 'pending' } }),
@@ -44,7 +42,7 @@ export const getDashboardStats = async (req: Request, res: Response) => {
         email: true,
         avatarUrl: true,
         isPremium: true,
-        isVerified: true,
+        isAdmin: true,
         createdAt: true,
       },
     });
@@ -53,7 +51,6 @@ export const getDashboardStats = async (req: Request, res: Response) => {
       stats: {
         totalUsers,
         totalPosts,
-        totalComments,
         totalEvents,
         totalReports,
         pendingReports,
@@ -102,15 +99,11 @@ export const getAllUsers = async (req: Request, res: Response) => {
           avatarUrl: true,
           country: true,
           isPremium: true,
-          isVerified: true,
           isAdmin: true,
           createdAt: true,
-          lastLogin: true,
           _count: {
             select: {
               posts: true,
-              comments: true,
-              likes: true,
               followers: true,
               following: true,
             },
@@ -146,9 +139,6 @@ export const getUserById = async (req: Request, res: Response) => {
         _count: {
           select: {
             posts: true,
-            comments: true,
-            likes: true,
-            bookmarks: true,
             followers: true,
             following: true,
           },
@@ -171,7 +161,7 @@ export const getUserById = async (req: Request, res: Response) => {
 export const updateUser = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const { name, username, email, country, isPremium, isVerified, isAdmin } = req.body;
+    const { name, username, email, country, isPremium, isAdmin } = req.body;
 
     const user = await prisma.user.update({
       where: { id },
@@ -181,7 +171,6 @@ export const updateUser = async (req: Request, res: Response) => {
         email,
         country,
         isPremium,
-        isVerified,
         isAdmin,
       },
       select: {
@@ -191,7 +180,6 @@ export const updateUser = async (req: Request, res: Response) => {
         email: true,
         country: true,
         isPremium: true,
-        isVerified: true,
         isAdmin: true,
       },
     });

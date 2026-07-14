@@ -5,7 +5,7 @@ const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 
 export const rateLimiter = (limit: number = 100, windowMs: number = 60000) => {
   return (req: Request, res: Response, next: NextFunction) => {
-    const key = req.ip || req.headers['x-forwarded-for'] || 'unknown';
+    const key = req.ip || req.headers['x-forwarded-for']?.toString() || 'unknown';
     const now = Date.now();
 
     if (!rateLimitMap.has(key)) {
@@ -16,7 +16,6 @@ export const rateLimiter = (limit: number = 100, windowMs: number = 60000) => {
     const data = rateLimitMap.get(key)!;
 
     if (now > data.resetTime) {
-      // Reset window
       rateLimitMap.set(key, { count: 1, resetTime: now + windowMs });
       return next();
     }

@@ -173,7 +173,7 @@ export default function EventsPage() {
               <p className="text-on-surface-variant text-sm mb-4">Be the first to create a cultural event!</p>
               <Link href="/create-event">
                 <button className="px-6 py-2.5 bg-primary text-on-primary rounded-lg hover:opacity-90 transition text-sm font-medium">
-                  Create Event 🚀
+                  Create Event 
                 </button>
               </Link>
             </div>

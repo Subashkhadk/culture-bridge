@@ -128,7 +128,7 @@ export default function CreateSponsoredPostPage() {
 
           <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 p-4 rounded-lg mb-6">
             <p className="text-yellow-800 dark:text-yellow-300">
-              ⭐ This is a sponsored post. It will be highlighted and promoted to more users.
+               This is a sponsored post. It will be highlighted and promoted to more users.
             </p>
           </div>
 

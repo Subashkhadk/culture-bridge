@@ -171,7 +171,7 @@ export default function AskQuestionPage() {
               disabled={isSubmitting}
               className="w-full bg-primary text-on-primary py-md rounded-full font-label-md font-bold hover:opacity-90 transition-all disabled:opacity-50"
             >
-              {isSubmitting ? 'Submitting...' : '📤 Post Question'}
+              {isSubmitting ? 'Submitting...' : 'Post Question'}
             </button>
           </form>
         </div>

@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="w-full py-6 sm:py-8 lg:py-10 px-4 sm:px-6 lg:px-8 max-w-[1280px] mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-6">
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
-            <span className="font-headline-md text-lg sm:text-xl lg:text-2xl text-primary font-bold">🌉 Culture Bridge</span>
+            <span className="font-headline-md text-lg sm:text-xl lg:text-2xl text-primary font-bold">Culture Bridge</span>
             <p className="text-xs sm:text-sm text-on-surface-variant mt-2 max-w-xs">
               Connecting the Global Commons through shared stories and traditions.
             </p>
